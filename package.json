@@ -1,0 +1,10 @@
+{
+  "name": "trialsubscriptionkill",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "docker compose up",
+    "build": "docker compose build",
+    "clean": "docker compose down -v --remove-orphans"
+  }
+}
