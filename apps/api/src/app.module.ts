@@ -1,5 +1,9 @@
+// apps/api/src/app.module.ts
 import { Module } from '@nestjs/common';
-import { PrismaModule } from './prisma/prisma.module';
-import { TrialsModule } from './trials/trials.module';
-@Module({ imports: [PrismaModule, TrialsModule] })
+import { UsersModule } from './users/users.module';
+
+@Module({
+  imports: [UsersModule],
+})
 export class AppModule {}
+
