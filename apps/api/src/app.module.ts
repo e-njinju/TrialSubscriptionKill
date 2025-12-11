@@ -1,3 +1,9 @@
+// apps/api/src/app.module.ts
 import { Module } from '@nestjs/common';
-@Module({})
+import { UsersModule } from './users/users.module';
+
+@Module({
+  imports: [UsersModule],
+})
 export class AppModule {}
+

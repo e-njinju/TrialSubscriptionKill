@@ -10,4 +10,16 @@ datasource db {
 model User {
   id    String @id @default(cuid())
   email String @unique
+  name  String?
+  trial Trial[]
 }
+
+model Trial {
+  id         String   @id @default(cuid())
+  userId     String
+  trialEndAt DateTime
+  createdAt  DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id])
+}
+

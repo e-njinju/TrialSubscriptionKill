@@ -1,19 +1,23 @@
-FROM node:20-slim
+FROM node:20-alpine
 
-# Install OpenSSL required by Prisma
-RUN apt-get update && apt-get install -y openssl ca-certificates && \
-    rm -rf /var/lib/apt/lists/*
+# Install bash and dependencies
+RUN apk add --no-cache bash openssl libc6-compat
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
+# Copy package.json first for caching npm install
+COPY package*.json ./
 RUN npm install
 
-COPY prisma ./prisma
+# Copy the rest of the app
+COPY . .
+
+# Generate Prisma client inside image
 RUN npx prisma generate
 
-COPY . .
+# Build Nest app
 RUN npm run build
 
-CMD ["node", "dist/main"]
+# Run the built app
+CMD ["node", "dist/main.js"]
 
